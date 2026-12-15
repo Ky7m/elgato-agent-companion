@@ -1,11 +1,11 @@
-import { classifyHttpFailure, fetchFromGitHub, readJson, requestGitHub, type HttpFetcher } from "./http";
-import { GitHubCli } from "./gh-cli";
+import { classifyHttpFailure, fetchFromGitHub, readJson, requestGitHub, type HttpFetcher } from "./http.js";
+import { GitHubCli } from "./gh-cli.js";
 import {
 	CopilotUsageError,
 	isRecord,
 	normalizeGitHubLogin,
 	type UsageRequest,
-} from "./usage-types";
+} from "./usage-types.js";
 
 export type GitHubIdentity = {
 	login: string;

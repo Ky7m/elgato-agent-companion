@@ -11,11 +11,11 @@ import streamDeck, {
 	type WillDisappearEvent,
 	SingletonAction,
 } from "@elgato/streamdeck";
-import { ActionBindingRegistry, type UsageActionSettings } from "../copilot/action-bindings";
-import type { GitHubCli, GitHubCliAccount } from "../copilot/gh-cli";
-import { getKeyDisplay, renderUnavailableSvg, renderUsageSvg } from "../copilot/render-usage";
-import { CopilotUsageStore } from "../copilot/usage-store";
-import { CopilotUsageError, normalizeGitHubLogin, type UsageState } from "../copilot/usage-types";
+import { ActionBindingRegistry, type UsageActionSettings } from "../copilot/action-bindings.js";
+import type { GitHubCli, GitHubCliAccount } from "../copilot/gh-cli.js";
+import { getKeyDisplay, renderUnavailableSvg, renderUsageSvg } from "../copilot/render-usage.js";
+import { CopilotUsageStore } from "../copilot/usage-store.js";
+import { CopilotUsageError, normalizeGitHubLogin, type UsageState } from "../copilot/usage-types.js";
 
 export type CopilotUsageSettings = UsageActionSettings;
 

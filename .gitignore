@@ -314,3 +314,5 @@ dist
 *.sdPlugin/bin
 *.sdPlugin/logs
 /build-test
+/build/plugin/
+/build/test/

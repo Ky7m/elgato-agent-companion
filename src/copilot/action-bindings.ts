@@ -1,4 +1,4 @@
-import { normalizeGitHubLogin } from "./usage-types";
+import { normalizeGitHubLogin } from "./usage-types.js";
 
 export type UsageActionSettings = {
 	username?: string;

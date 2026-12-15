@@ -11,9 +11,9 @@ import {
 	renderUnavailableSvg,
 	renderUsageSvg,
 	resetCountdown,
-} from "../src/copilot/render-usage";
-import type { UsageState } from "../src/copilot/usage-types";
-import { snapshot } from "./helpers";
+} from "../src/copilot/render-usage.js";
+import type { UsageState } from "../src/copilot/usage-types.js";
+import { snapshot } from "./helpers.js";
 
 test("the tile leads with percentage and keeps compact credits and reset secondary", () => {
 	const personal: UsageState = {

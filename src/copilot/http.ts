@@ -1,4 +1,4 @@
-import { CopilotUsageError } from "./usage-types";
+import { CopilotUsageError } from "./usage-types.js";
 
 export interface HttpResponse {
 	status: number;

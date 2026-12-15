@@ -59,7 +59,7 @@ npm run link
 npm run watch
 ```
 
-Keep `npm run watch` running while developing. The plugin is built with the [Stream Deck SDK](https://docs.elgato.com/streamdeck/sdk/introduction/getting-started) and [Stream Deck CLI](https://docs.elgato.com/streamdeck/cli).
+The build compiles TypeScript with `tsc`, then bundles the JavaScript with Rollup. Keep `npm run watch` running while developing; it recompiles and restarts the linked plugin after a successful bundle. The plugin is built with the [Stream Deck SDK](https://docs.elgato.com/streamdeck/sdk/introduction/getting-started) and [Stream Deck CLI](https://docs.elgato.com/streamdeck/cli).
 
 For local debugging, temporarily set `Nodejs.Debug` to `enabled` in the plugin manifest. Leave `Nodejs.Debug` unset in release builds.
 

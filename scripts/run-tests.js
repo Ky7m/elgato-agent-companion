@@ -3,7 +3,7 @@ import { readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const testDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "../build-test/test");
+const testDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "../build/test/test");
 const testFiles = readdirSync(testDirectory)
 	.filter((file) => file.endsWith(".test.js"))
 	.sort()

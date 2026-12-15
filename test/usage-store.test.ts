@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CopilotUsageError } from "../src/copilot/usage-types";
-import { CopilotUsageStore, USAGE_REFRESH_INTERVAL_MS, type UsageScheduler } from "../src/copilot/usage-store";
-import type { CopilotUsageProvider, UsageRequest, UsageState } from "../src/copilot/usage-types";
-import { flushMicrotasks, lastState, snapshot } from "./helpers";
+import { CopilotUsageError } from "../src/copilot/usage-types.js";
+import { CopilotUsageStore, USAGE_REFRESH_INTERVAL_MS, type UsageScheduler } from "../src/copilot/usage-store.js";
+import type { CopilotUsageProvider, UsageRequest, UsageState } from "../src/copilot/usage-types.js";
+import { flushMicrotasks, lastState, snapshot } from "./helpers.js";
 
 type ScheduledTask = {
 	callback: () => void;
