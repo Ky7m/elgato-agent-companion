@@ -1,9 +1,9 @@
 import streamDeck from "@elgato/streamdeck";
-import { CopilotUsageAction } from "./actions/copilot-usage";
-import { GitHubCli } from "./copilot/gh-cli";
-import { GitHubAuth } from "./copilot/github-auth";
-import { GitHubCopilotUsageProvider } from "./copilot/usage-provider";
-import { CopilotUsageStore } from "./copilot/usage-store";
+import { CopilotUsageAction } from "./actions/copilot-usage.js";
+import { GitHubCli } from "./copilot/gh-cli.js";
+import { GitHubAuth } from "./copilot/github-auth.js";
+import { GitHubCopilotUsageProvider } from "./copilot/usage-provider.js";
+import { CopilotUsageStore } from "./copilot/usage-store.js";
 
 streamDeck.logger.setLevel("info");
 

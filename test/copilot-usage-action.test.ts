@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CopilotUsageAction } from "../src/actions/copilot-usage";
-import type { GitHubCliAccount } from "../src/copilot/gh-cli";
-import { CopilotUsageStore } from "../src/copilot/usage-store";
-import type { CopilotUsageSettings } from "../src/actions/copilot-usage";
+import { CopilotUsageAction } from "../src/actions/copilot-usage.js";
+import type { GitHubCliAccount } from "../src/copilot/gh-cli.js";
+import { CopilotUsageStore } from "../src/copilot/usage-store.js";
+import type { CopilotUsageSettings } from "../src/actions/copilot-usage.js";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === "object" && value !== null;

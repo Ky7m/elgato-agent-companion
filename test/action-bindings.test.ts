@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ActionBindingRegistry } from "../src/copilot/action-bindings";
+import { ActionBindingRegistry } from "../src/copilot/action-bindings.js";
 
 test("repeated settings for a context are idempotent", () => {
 	const registry = new ActionBindingRegistry();

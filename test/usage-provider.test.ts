@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { GitHubCli } from "../src/copilot/gh-cli";
-import { GitHubAuth } from "../src/copilot/github-auth";
-import { CopilotUsageError } from "../src/copilot/usage-types";
-import { GitHubCopilotUsageProvider, parseQuotaSnapshot } from "../src/copilot/usage-provider";
-import { quotaResponse, response } from "./helpers";
+import { GitHubCli } from "../src/copilot/gh-cli.js";
+import { GitHubAuth } from "../src/copilot/github-auth.js";
+import { CopilotUsageError } from "../src/copilot/usage-types.js";
+import { GitHubCopilotUsageProvider, parseQuotaSnapshot } from "../src/copilot/usage-provider.js";
+import { quotaResponse, response } from "./helpers.js";
 
 test("GitHub CLI uses the selected login and strips ambient tokens from subprocesses", async () => {
 	const calls: { command: string; args: string[]; env: NodeJS.ProcessEnv }[] = [];

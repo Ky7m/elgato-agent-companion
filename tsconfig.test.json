@@ -1,19 +1,11 @@
 {
-	"extends": "@tsconfig/node20/tsconfig.json",
+	"extends": "./tsconfig.json",
 	"compilerOptions": {
-		"module": "CommonJS",
-		"moduleResolution": "Node",
-		"outDir": "build-test",
-		"rootDir": ".",
-		"declaration": false,
-		"sourceMap": false,
-		"types": ["node"]
+		"outDir": "build/test",
+		"rootDir": "."
 	},
 	"include": [
 		"src/copilot/**/*.ts",
 		"test/**/*.ts"
-	],
-	"exclude": [
-		"node_modules"
 	]
 }

@@ -1,11 +1,11 @@
-import { CopilotUsageError, normalizeGitHubLogin } from "./usage-types";
+import { CopilotUsageError, normalizeGitHubLogin } from "./usage-types.js";
 import type {
 	CopilotUsageProvider,
 	CopilotUsageSnapshot,
 	UsageFailure,
 	UsageRequest,
 	UsageState,
-} from "./usage-types";
+} from "./usage-types.js";
 
 export const USAGE_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 const SUCCESS_REFRESH_COOLDOWN_MS = 5_000;

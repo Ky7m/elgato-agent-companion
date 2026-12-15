@@ -1,4 +1,4 @@
-import type { CopilotUsageSnapshot, UsageErrorCode, UsageState } from "./usage-types";
+import type { CopilotUsageSnapshot, UsageErrorCode, UsageState } from "./usage-types.js";
 
 export type KeyDisplayTone =
 	| "normal"

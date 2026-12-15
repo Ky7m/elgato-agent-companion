@@ -1,7 +1,7 @@
 import { execFile as nodeExecFile } from "node:child_process";
 import path from "node:path";
 import { promisify } from "node:util";
-import { CopilotUsageError, isRecord, normalizeGitHubLogin } from "./usage-types";
+import { CopilotUsageError, isRecord, normalizeGitHubLogin } from "./usage-types.js";
 
 const DEFAULT_TIMEOUT_MS = 10_000;
 const MAX_OUTPUT_BYTES = 64 * 1024;

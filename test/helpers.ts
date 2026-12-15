@@ -1,5 +1,5 @@
-import type { HttpResponse } from "../src/copilot/http";
-import type { CopilotUsageSnapshot, UsageState } from "../src/copilot/usage-types";
+import type { HttpResponse } from "../src/copilot/http.js";
+import type { CopilotUsageSnapshot, UsageState } from "../src/copilot/usage-types.js";
 
 export function response(status: number, body: unknown, headers: Record<string, string> = {}): HttpResponse {
 	return {

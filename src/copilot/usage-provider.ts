@@ -1,5 +1,5 @@
-import { GitHubAuth } from "./github-auth";
-import { classifyHttpFailure, fetchFromGitHub, readJson, requestGitHub, type HttpFetcher } from "./http";
+import { GitHubAuth } from "./github-auth.js";
+import { classifyHttpFailure, fetchFromGitHub, readJson, requestGitHub, type HttpFetcher } from "./http.js";
 import {
 	CopilotUsageError,
 	isNonNegativeFiniteNumber,
@@ -7,7 +7,7 @@ import {
 	type CopilotUsageProvider,
 	type CopilotUsageSnapshot,
 	type UsageRequest,
-} from "./usage-types";
+} from "./usage-types.js";
 
 type UsageProviderOptions = {
 	fetcher?: HttpFetcher;
