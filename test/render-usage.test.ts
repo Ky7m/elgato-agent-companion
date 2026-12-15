@@ -15,6 +15,8 @@ import {
 import type { UsageState } from "../src/copilot/usage-types.js";
 import { snapshot } from "./helpers.js";
 
+const FIXTURE_NOW = Date.parse("2026-10-06T19:00:00.000Z");
+
 test("the tile leads with percentage and keeps compact credits and reset secondary", () => {
 	const personal: UsageState = {
 		status: "fresh",
@@ -27,8 +29,8 @@ test("the tile leads with percentage and keeps compact credits and reset seconda
 		snapshot: snapshot({ login: "work-user", creditsUsed: 13 }),
 	};
 
-	const personalDisplay = getKeyDisplay(personal, Date.parse("2026-10-06T12:00:00.000-07:00"));
-	const enterpriseDisplay = getKeyDisplay(enterprise);
+	const personalDisplay = getKeyDisplay(personal, FIXTURE_NOW);
+	const enterpriseDisplay = getKeyDisplay(enterprise, FIXTURE_NOW);
 
 	assert.equal(personalDisplay.label, "USED");
 	assert.equal(personalDisplay.primary, "2%");
@@ -62,7 +64,7 @@ test("percentage labels stay correct from zero through overage", () => {
 			status: "fresh",
 			login: "personal-user",
 			snapshot: snapshot({ creditsUsed }),
-		});
+		}, FIXTURE_NOW);
 		assert.equal(display.primary, expected, `${creditsUsed} credits should display as ${expected}`);
 	}
 });
@@ -72,7 +74,7 @@ test("over-limit percentages stay above 100% and remain explicitly warned", () =
 		status: "fresh",
 		login: "personal-user",
 		snapshot: snapshot({ creditsUsed: 20_250 }),
-	});
+	}, FIXTURE_NOW);
 
 	assert.equal(display.primary, "101%");
 	assert.equal(display.secondary, "20.3K / 20K");
@@ -85,17 +87,17 @@ test("unlimited, unknown, and zero quotas use actual credits without inventing a
 		status: "fresh",
 		login: "personal-user",
 		snapshot: snapshot({ unlimited: true }),
-	});
+	}, FIXTURE_NOW);
 	const unknown = getKeyDisplay({
 		status: "fresh",
 		login: "personal-user",
 		snapshot: snapshot({ entitlement: null }),
-	});
+	}, FIXTURE_NOW);
 	const zero = getKeyDisplay({
 		status: "fresh",
 		login: "personal-user",
 		snapshot: snapshot({ entitlement: 0 }),
-	});
+	}, FIXTURE_NOW);
 
 	assert.equal(unlimited.primary, "723");
 	assert.equal(unlimited.secondary, "UNLIMITED");
@@ -113,7 +115,7 @@ test("refreshing cached data is visibly updating without dropping its values", (
 		snapshot: snapshot({ creditsUsed: 402 }),
 	};
 
-	const display = getKeyDisplay(state, Date.parse("2026-10-06T12:00:00.000-07:00"));
+	const display = getKeyDisplay(state, FIXTURE_NOW);
 
 	assert.equal(display.label, "UPDATING");
 	assert.equal(display.primary, "2%");
@@ -134,7 +136,7 @@ test("loading without cached data and stale data have distinct, truthful present
 		login: "personal-user",
 		snapshot: snapshot(),
 		error: { code: "network-error", message: "GitHub is unreachable.", retryAt: null },
-	});
+	}, FIXTURE_NOW);
 
 	assert.equal(loading.primary, "WAIT");
 	assert.equal(loading.secondary, "CHECK GITHUB");
@@ -185,17 +187,17 @@ test("unknown or elapsed reset times never look like an imminent healthy reset",
 		status: "fresh",
 		login: "personal-user",
 		snapshot: snapshot({ resetAt: "invalid" }),
-	});
+	}, FIXTURE_NOW);
 	const expired = getKeyDisplay({
 		status: "expired",
 		login: "personal-user",
 		snapshot: snapshot({ resetAt: "2026-10-06T17:00:00.000Z" }),
-	}, Date.parse("2026-10-06T18:00:00.000Z"));
+	}, FIXTURE_NOW);
 	const refreshingExpired = getKeyDisplay({
 		status: "refreshing",
 		login: "personal-user",
 		snapshot: snapshot({ resetAt: "2026-10-06T17:00:00.000Z" }),
-	}, Date.parse("2026-10-06T18:00:00.000Z"));
+	}, FIXTURE_NOW);
 
 	assert.equal(unknownReset.status, "RESET UNKNOWN");
 	assert.equal(expired.status, "STALE DATA");
@@ -223,7 +225,7 @@ test("SVG typography stays readable and all usage text remains above the native 
 		status: "fresh",
 		login: "personal-user",
 		snapshot: snapshot({ creditsUsed: 402 }),
-	}));
+	}, FIXTURE_NOW));
 	const textBaselines = [...svg.matchAll(/<text\b[^>]*\by="(\d+)"/g)].map((match) => Number(match[1]));
 
 	assert.equal(KEY_SIZE, 144);
